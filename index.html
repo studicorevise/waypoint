@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./waypoint.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#11161b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Your personal daily life planner" />
+    <title>Waypoint</title>
+    <script>
+      try {
+        const saved = JSON.parse(localStorage.getItem('waypoint-life-v1') || '{}');
+        const theme = saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        // The opening animation plays once per launch, not on reloads or later visits in the same session.
+        if (sessionStorage.getItem('waypoint-opened')) document.documentElement.classList.add('no-splash');
+        else sessionStorage.setItem('waypoint-opened', '1');
+      } catch {}
+    </script>
+    <style>#splash{z-index:1000;background:#11161b;place-items:center;transition:opacity .42s cubic-bezier(.4,0,.2,1),visibility .42s;display:grid;position:fixed;inset:0}#splash .splash-mark{color:#57e6a5;width:84px;height:84px;animation:.62s cubic-bezier(.2,.9,.25,1.15) both splash-in}#splash .splash-mark path{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:.9px;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140px;animation:.7s cubic-bezier(.6,0,.3,1) 80ms forwards splash-draw,.32s ease-out .58s forwards splash-fill}#splash .splash-foot{bottom:calc(38px + env(safe-area-inset-bottom,0px));color:#8b979c;letter-spacing:.02em;opacity:0;justify-items:center;gap:3px;font:500 12px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;animation:.5s ease-out .3s forwards splash-foot;display:grid;position:absolute}#splash .splash-foot strong{color:#e8efed;letter-spacing:.16em;text-transform:lowercase;font-size:15px;font-weight:650}.no-splash #splash{display:none}#splash.leaving{opacity:0;visibility:hidden}#splash.leaving .splash-mark{animation:.42s cubic-bezier(.4,0,.2,1) forwards splash-out}#splash.leaving .splash-foot{transition:opacity .15s;animation:none;opacity:0!important}@keyframes splash-in{0%{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}@keyframes splash-draw{to{stroke-dashoffset:0}}@keyframes splash-fill{to{fill-opacity:1;stroke-width:0}}@keyframes splash-foot{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes splash-out{to{opacity:0;transform:scale(1.35)}}@media (prefers-reduced-motion:reduce){#splash .splash-mark,#splash .splash-mark path,#splash .splash-foot{fill-opacity:1;opacity:1;stroke-dashoffset:0;animation:none}}</style>
+    <script type="module" crossorigin src="./assets/index-jFmSyGlt.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CmCvfhvl.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <svg class="splash-mark" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M16 2 30 27 16 22 2 27ZM16 10 23 22 16 19 9 22Z" /></svg>
+      <div class="splash-foot"><span>your days, on track</span><strong>waypoint</strong></div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
