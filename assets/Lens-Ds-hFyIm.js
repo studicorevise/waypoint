@@ -1,0 +1,1 @@
+import{Cs as e,Fa as t}from"./index-CKzTs-aa.js";var n=e(),r=({id:e,className:r=``})=>n.jsx(t.span,{layoutId:e,className:`lens ${r}`,"aria-hidden":`true`,transition:{type:`spring`,stiffness:420,damping:34}});export{r as t};
