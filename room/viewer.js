@@ -13884,7 +13884,7 @@ function iC(e) {
 // scripts/room.mjs
 var aC = (e) => document.getElementById(e), oC = document.querySelector("main"), sC = (e) => {
 	aC("status").hidden = !e, aC("status").textContent = e;
-}, cC, lC = !1, uC = 0, dC, fC, pC, mC, hC = !1, gC = 0, _C = [
+}, cC = !1, lC = 0, uC, dC, fC, pC, mC = !1, hC = 0, gC = [
 	7,
 	6,
 	1,
@@ -13897,7 +13897,7 @@ var aC = (e) => document.getElementById(e), oC = document.querySelector("main"),
 	10,
 	11,
 	12
-], ew = [
+], _C = [
 	"Bed",
 	"Workstation",
 	"Wardrobe",
@@ -13910,119 +13910,110 @@ var aC = (e) => document.getElementById(e), oC = document.querySelector("main"),
 	"Books and gloves",
 	"Mirror",
 	"Desk detail"
-], tw = /* @__PURE__ */ new Map();
-async function nw(e) {
-	let t = await fetch("./" + e + ".dat");
+], ew = /* @__PURE__ */ new Map();
+async function tw(e) {
+	let t = await fetch(e === "model" ? "./room.glb" : "./" + e + ".jpg");
 	if (!t.ok) throw Error("File unavailable");
-	let n = new Uint8Array(await t.arrayBuffer());
-	return crypto.subtle.decrypt({
-		name: "AES-GCM",
-		iv: n.slice(0, 12)
-	}, cC, n.subarray(12));
+	return t.arrayBuffer();
 }
-async function rw(e) {
-	uC = (e + _C.length) % _C.length;
-	let t = _C[uC], n = ++gC;
-	aC("hint").textContent = ew[t - 1] + " · " + (uC + 1) + "/12";
+async function nw(e) {
+	lC = (e + gC.length) % gC.length;
+	let t = gC[lC], n = ++hC;
+	aC("hint").textContent = _C[t - 1] + " · " + (lC + 1) + "/12";
 	try {
-		if (tw.has(t) || (sC("Loading view…"), tw.set(t, URL.createObjectURL(new Blob([await nw("v" + t)], { type: "image/jpeg" })))), n !== gC || !lC) return;
-		aC("photo").src = tw.get(t), aC("photo").alt = ew[t - 1], sC("");
+		if (ew.has(t) || (sC("Loading view…"), ew.set(t, URL.createObjectURL(new Blob([await tw("v" + t)], { type: "image/jpeg" })))), n !== hC || !cC) return;
+		aC("photo").src = ew.get(t), aC("photo").alt = _C[t - 1], sC("");
 	} catch {
-		lC && n === gC && sC("Could not open this view. Check your connection and the full link.");
+		cC && n === hC && sC("Could not open this view. Check your connection.");
 	}
 }
-var iw = !0, aw = "door", ow = 0, sw = -.13, cw = 80, lw = 0, uw, dw = new ts(), fw = new i1(80, 1, .01, 5), pw = new ad(new fm(2, 64, 40).scale(-1, 1, 1), new du());
-pw.rotation.y = -Math.PI / 2, dw.add(pw);
-function mw() {
-	iw && pw.material.map && (fw.rotation.set(sw, ow, 0, "YXZ"), fw.aspect = oC.clientWidth / oC.clientHeight, fw.fov = cw * (fw.aspect > 1.4 ? .81 : 1), fw.updateProjectionMatrix(), dC.render(dw, fw));
+var rw = !0, iw = "door", aw = 0, ow = -.13, sw = 80, cw = 0, lw, uw = new ts(), dw = new i1(80, 1, .01, 5), fw = new ad(new fm(2, 64, 40).scale(-1, 1, 1), new du());
+fw.rotation.y = -Math.PI / 2, uw.add(fw);
+function pw() {
+	rw && fw.material.map && (dw.rotation.set(ow, aw, 0, "YXZ"), dw.aspect = oC.clientWidth / oC.clientHeight, dw.fov = sw * (dw.aspect > 1.4 ? .81 : 1), dw.updateProjectionMatrix(), uC.render(uw, dw));
 }
-async function hw(e) {
-	aw = e;
-	let t = ++lw;
-	for (let e of aC("places").children) e.setAttribute("aria-pressed", String(e.dataset.spot === aw));
+async function mw(e) {
+	iw = e;
+	let t = ++cw;
+	for (let e of aC("places").children) e.setAttribute("aria-pressed", String(e.dataset.spot === iw));
 	sC("Opening view…");
 	try {
-		let n = URL.createObjectURL(new Blob([await nw(e)], { type: "image/jpeg" })), r = await new c_().loadAsync(n);
-		if (URL.revokeObjectURL(n), t !== lw || !iw) {
+		let n = URL.createObjectURL(new Blob([await tw(e)], { type: "image/jpeg" })), r = await new c_().loadAsync(n);
+		if (URL.revokeObjectURL(n), t !== cw || !rw) {
 			r.dispose();
 			return;
 		}
-		r.colorSpace = rn, pw.material.map?.dispose(), pw.material.map = r, pw.material.needsUpdate = !0, ow = 0, sw = -.13, cw = 80, mw(), sC("");
+		r.colorSpace = rn, fw.material.map?.dispose(), fw.material.map = r, fw.material.needsUpdate = !0, aw = 0, ow = -.13, sw = 80, pw(), sC("");
 	} catch {
-		iw && t === lw && sC("View unavailable. Try another spot or Renders.");
+		rw && t === cw && sC("View unavailable. Try another spot or Renders.");
 	}
 }
-for (let e of aC("places").children) e.onclick = () => hw(e.dataset.spot);
-function gw(e, t = !1) {
-	cC && (iw = t, lC = e, fC && (fC.enabled = !t && !e), aC("photo").hidden = !e, document.querySelector("h1").hidden = e || t, aC("places").hidden = aC("guide").hidden = !t, document.querySelector("footer").hidden = t, dC && (dC.domElement.hidden = e), aC("orbit").setAttribute("aria-pressed", String(!e && !t)), aC("gallery").setAttribute("aria-pressed", String(e)), aC("tour").setAttribute("aria-pressed", String(t)), aC("prev").textContent = e ? "←" : "Reset", aC("next").textContent = e ? "→" : "Top", e ? rw(uC) : t ? (rT(), hw(aw)) : (aC("hint").innerHTML = "Drag to rotate<br>Pinch to zoom", sC(hC ? "" : "Loading 3D…"), rT(), uw ??= oT().catch(() => {
-		uw = null, !lC && !iw && sC("3D unavailable. Try 360° or Renders.");
-	})));
+for (let e of aC("places").children) e.onclick = () => mw(e.dataset.spot);
+function hw(e, t = !1) {
+	rw = t, cC = e, dC && (dC.enabled = !t && !e), aC("photo").hidden = !e, document.querySelector("h1").hidden = e || t, aC("places").hidden = aC("guide").hidden = !t, document.querySelector("footer").hidden = t, uC && (uC.domElement.hidden = e), aC("orbit").setAttribute("aria-pressed", String(!e && !t)), aC("gallery").setAttribute("aria-pressed", String(e)), aC("tour").setAttribute("aria-pressed", String(t)), aC("prev").textContent = e ? "←" : "Reset", aC("next").textContent = e ? "→" : "Top", e ? nw(lC) : t ? (nT(), mw(iw)) : (aC("hint").innerHTML = "Drag to rotate<br>Pinch to zoom", sC(mC ? "" : "Loading 3D…"), nT(), lw ??= aT().catch(() => {
+		lw = null, !cC && !rw && sC("3D unavailable. Try 360° or Renders.");
+	}));
 }
-aC("tour").onclick = () => gw(!1, !0);
-var _w = /* @__PURE__ */ new Map();
-function eT() {
-	let [e, t] = [..._w.values()];
+aC("tour").onclick = () => hw(!1, !0);
+var gw = /* @__PURE__ */ new Map();
+function _w() {
+	let [e, t] = [...gw.values()];
 	return Math.hypot(e.clientX - t.clientX, e.clientY - t.clientY);
 }
-function tT(e) {
-	cw = hr.clamp(e, 36, 100), mw();
+function eT(e) {
+	sw = hr.clamp(e, 36, 100), pw();
 }
 oC.onpointerdown = (e) => {
-	iw && (oC.setPointerCapture(e.pointerId), _w.set(e.pointerId, e));
-}, oC.onpointerup = oC.onpointercancel = (e) => _w.delete(e.pointerId), oC.onpointermove = (e) => {
-	let t = _w.get(e.pointerId);
-	if (!iw || !t) return;
-	let n = _w.size === 2 ? eT() : 0;
-	if (_w.set(e.pointerId, e), n) {
-		tT(cw * n / Math.max(1, eT()));
+	rw && (oC.setPointerCapture(e.pointerId), gw.set(e.pointerId, e));
+}, oC.onpointerup = oC.onpointercancel = (e) => gw.delete(e.pointerId), oC.onpointermove = (e) => {
+	let t = gw.get(e.pointerId);
+	if (!rw || !t) return;
+	let n = gw.size === 2 ? _w() : 0;
+	if (gw.set(e.pointerId, e), n) {
+		eT(sw * n / Math.max(1, _w()));
 		return;
 	}
-	let r = cw * Math.PI / 180 / oC.clientHeight;
-	ow += (e.clientX - t.clientX) * r, sw = hr.clamp(sw + (e.clientY - t.clientY) * r, -1.54, 1.54), mw();
+	let r = sw * Math.PI / 180 / oC.clientHeight;
+	aw += (e.clientX - t.clientX) * r, ow = hr.clamp(ow + (e.clientY - t.clientY) * r, -1.54, 1.54), pw();
 }, oC.addEventListener("wheel", (e) => {
-	iw && (e.preventDefault(), tT(cw + e.deltaY * .05));
+	rw && (e.preventDefault(), eT(sw + e.deltaY * .05));
 }, { passive: !1 });
-var nT = () => {
-	hC && !lC && !iw && dC.render(mC, pC);
+var tT = () => {
+	mC && !cC && !rw && uC.render(pC, fC);
 };
-function rT() {
-	if (!pC) return;
+function nT() {
+	if (!fC) return;
 	let e = oC.clientWidth, t = oC.clientHeight;
-	dC.setSize(e, t, !1), pC.aspect = e / t, pC.fov = hr.radToDeg(2 * Math.atan(.44 / Math.min(pC.aspect, 1))), pC.updateProjectionMatrix(), nT(), mw();
+	uC.setSize(e, t, !1), fC.aspect = e / t, fC.fov = hr.radToDeg(2 * Math.atan(.44 / Math.min(fC.aspect, 1))), fC.updateProjectionMatrix(), tT(), pw();
 }
-function iT(e = !1) {
-	fC && (fC.target.set(1.5, e ? .25 : 1.36, 2.25), pC.position.copy(fC.target).add(new G(-1, e ? 100 : 1.02, e ? 0 : .38).normalize().multiplyScalar(e ? 6.35 : 8.25)), fC.update(), nT());
+function rT(e = !1) {
+	dC && (dC.target.set(1.5, e ? .25 : 1.36, 2.25), fC.position.copy(dC.target).add(new G(-1, e ? 100 : 1.02, e ? 0 : .38).normalize().multiplyScalar(e ? 6.35 : 8.25)), dC.update(), tT());
 }
-aC("prev").onclick = () => lC ? rw(uC - 1) : iT(), aC("next").onclick = () => lC ? rw(uC + 1) : iT(!0), aC("orbit").onclick = () => gw(!1), aC("gallery").onclick = () => gw(!0);
-var aT;
+aC("prev").onclick = () => cC ? nw(lC - 1) : rT(), aC("next").onclick = () => cC ? nw(lC + 1) : rT(!0), aC("orbit").onclick = () => hw(!1), aC("gallery").onclick = () => hw(!0);
+var iT;
 aC("photo").ontouchstart = (e) => {
-	aT = e.touches[0].clientX;
+	iT = e.touches[0].clientX;
 }, aC("photo").ontouchend = (e) => {
-	let t = e.changedTouches[0].clientX - aT;
-	Math.abs(t) > 55 && rw(uC - Math.sign(t));
+	let t = e.changedTouches[0].clientX - iT;
+	Math.abs(t) > 55 && nw(lC - Math.sign(t));
 }, window.addEventListener("keydown", (e) => {
-	lC && ["ArrowLeft", "ArrowRight"].includes(e.key) && rw(uC + (e.key === "ArrowLeft" ? -1 : 1));
+	cC && ["ArrowLeft", "ArrowRight"].includes(e.key) && nw(lC + (e.key === "ArrowLeft" ? -1 : 1));
 });
-async function oT() {
-	let e = await nw("model"), t = (await new t5().parseAsync(e, "")).scene;
+async function aT() {
+	let e = await tw("model"), t = (await new t5().parseAsync(e, "")).scene;
 	t.traverse((e) => {
 		if (!e.isMesh) return;
 		let t = e.material;
 		t.name.startsWith("Charcoal slab") && t.color.setRGB(.24, .26, .29), t.metalness > .92 && (t.metalness = .3, t.roughness = .42), e.name.includes("mirror") && t.color.setRGB(.46, .56, .62), t.side = 2;
-	}), mC.add(t), hC = !0, iT(), rT(), !lC && !iw && sC("");
+	}), pC.add(t), mC = !0, rT(), nT(), !cC && !rw && sC("");
 }
 (async function() {
-	let e = location.hash.slice(1);
-	if (!/^[A-Za-z0-9_-]{43}$/.test(e)) {
-		sC("Open the full private link to see this room.");
-		return;
-	}
-	cC = await crypto.subtle.importKey("raw", Uint8Array.from(atob(e.replace(/-/g, "+").replace(/_/g, "/") + "="), (e) => e.charCodeAt(0)), "AES-GCM", !1, ["decrypt"]), (dC = new hx({
+	location.hash && history.replaceState(null, "", location.pathname), (uC = new hx({
 		alpha: !0,
 		antialias: !0
-	})).setPixelRatio(Math.min(devicePixelRatio, 1.65)), oC.prepend(dC.domElement), dC.domElement.hidden = lC, mC = new ts(), pC = new i1(45, 1, .015, 80), fC = new uS(pC, dC.domElement), fC.maxPolarAngle = Math.PI * .489, fC.minDistance = .45, fC.maxDistance = 13, fC.addEventListener("change", nT), mC.add(new u_(0xfff6e9, 0xb9b7ca, 1.85));
-	let t = new d1(0xfff2dd, 1.65);
-	t.position.set(-4, 7, 4), mC.add(t), new ResizeObserver(rT).observe(oC), gw(!1, !0);
+	})).setPixelRatio(Math.min(devicePixelRatio, 1.65)), oC.prepend(uC.domElement), uC.domElement.hidden = cC, pC = new ts(), fC = new i1(45, 1, .015, 80), dC = new uS(fC, uC.domElement), dC.maxPolarAngle = Math.PI * .489, dC.minDistance = .45, dC.maxDistance = 13, dC.addEventListener("change", tT), pC.add(new u_(0xfff6e9, 0xb9b7ca, 1.85));
+	let e = new d1(0xfff2dd, 1.65);
+	e.position.set(-4, 7, 4), pC.add(e), new ResizeObserver(nT).observe(oC), hw(!1, !0);
 })().catch(() => {
-	cC ? (aC("orbit").disabled = aC("tour").disabled = !0, gw(!0)) : sC("Open the full private link in Safari.");
+	aC("orbit").disabled = aC("tour").disabled = !0, hw(!0);
 });

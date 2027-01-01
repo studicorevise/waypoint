@@ -1,0 +1,1 @@
+import{Fa as e,ws as t}from"./index-_S_g7iml.js";var n=t(),r=({id:t,className:r=``})=>n.jsx(e.span,{layoutId:t,className:`lens ${r}`,"aria-hidden":`true`,transition:{type:`spring`,stiffness:420,damping:34}});export{r as t};
